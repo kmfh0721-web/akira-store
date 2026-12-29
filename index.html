@@ -31,6 +31,19 @@ input{font:inherit;padding:8px;border-radius:8px;border:1px solid var(--mut);bac
 .m.me{background:#1f6b52;align-self:flex-start}
 small{color:var(--mut)}
 a{color:var(--gold)}
+/* أنوار وزخرفة */
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 15% 20%,#e23b4e40,transparent 40%),radial-gradient(circle at 85% 70%,#f2b84b30,transparent 40%),repeating-linear-gradient(45deg,#ffffff08 0 2px,transparent 2px 22px),repeating-linear-gradient(-45deg,#ffffff08 0 2px,transparent 2px 22px);animation:glow 6s ease-in-out infinite alternate}
+header::before{content:"";display:block;height:18px;margin:-16px 0 8px;background:radial-gradient(circle,#f2b84b 0 4px,#f2b84b55 6px,transparent 9px) 0 0/36px 18px,radial-gradient(circle,#e23b4e 0 4px,#e23b4e55 6px,transparent 9px) 18px 0/36px 18px;animation:blink 1.2s ease-in-out infinite alternate}
+h1{text-shadow:0 0 8px var(--red),0 0 22px var(--red)}
+h2{text-align:center;color:var(--gold)}
+h2::before,h2::after{content:" ✦ "}
+.box{border:1px solid #f2b84b66;box-shadow:0 0 14px #f2b84b33,inset 0 0 18px #e23b4e1a}
+button.on,.btn{box-shadow:0 0 12px var(--red)}
+.box img.me{animation:frame 3s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.6}to{opacity:1}}
+@keyframes blink{from{filter:brightness(.6)}to{filter:brightness(1.4)}}
+@keyframes frame{from{box-shadow:0 0 8px var(--red)}to{box-shadow:0 0 28px var(--gold)}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important}}
 </style>
 </head>
 <body>

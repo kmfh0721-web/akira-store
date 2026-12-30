@@ -6,12 +6,12 @@
 <title>AKIRA STORE</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Russo+One&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#141a33;--card:#1f2747;--red:#e23b4e;--gold:#f2b84b;--tx:#eef0f7;--mut:#a9b0cc}
+:root{--bg:#000;--card:#0d0d10;--red:#b30012;--gold:#fff;--blue:#1565ff;--tx:#f2f2f2;--mut:#9a9aa5}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.7 Cairo,sans-serif}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.8 Cairo,sans-serif}
 [hidden]{display:none!important}
 header{text-align:center;padding:24px 12px 0}
-h1{font:400 clamp(28px,9vw,52px) 'Russo One',sans-serif;letter-spacing:.3em;margin:0;direction:ltr;border-bottom:4px solid var(--red);display:inline-block}
+h1{font:400 clamp(24px,7vw,40px) 'Russo One',sans-serif;letter-spacing:.3em;margin:0;direction:ltr;border-bottom:4px solid var(--red);display:inline-block}
 nav{display:flex;gap:6px;position:sticky;top:0;background:var(--bg);padding:10px;z-index:2}
 nav button{flex:1}
 main{max-width:640px;margin:auto;padding:12px}
@@ -26,23 +26,27 @@ input{font:inherit;padding:8px;border-radius:8px;border:1px solid var(--mut);bac
 .picker button{font-size:24px;background:var(--bg)}
 .like{touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .stars button{font-size:30px;color:var(--gold);background:none;padding:2px}
-#msgs{height:50vh;overflow-y:auto;background:#0f142a;border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:6px}
+#msgs{height:50vh;overflow-y:auto;background:#050507;border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:6px}
 .m{max-width:80%;padding:6px 12px;border-radius:10px;background:var(--card);align-self:flex-end;overflow-wrap:anywhere}
 .m.me{background:#1f6b52;align-self:flex-start}
 small{color:var(--mut)}
 a{color:var(--gold)}
 /* أنوار وزخرفة */
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 15% 20%,#e23b4e40,transparent 40%),radial-gradient(circle at 85% 70%,#f2b84b30,transparent 40%),repeating-linear-gradient(45deg,#ffffff08 0 2px,transparent 2px 22px),repeating-linear-gradient(-45deg,#ffffff08 0 2px,transparent 2px 22px);animation:glow 6s ease-in-out infinite alternate}
-header::before{content:"";display:block;height:18px;margin:-16px 0 8px;background:radial-gradient(circle,#f2b84b 0 4px,#f2b84b55 6px,transparent 9px) 0 0/36px 18px,radial-gradient(circle,#e23b4e 0 4px,#e23b4e55 6px,transparent 9px) 18px 0/36px 18px;animation:blink 1.2s ease-in-out infinite alternate}
-h1{text-shadow:0 0 8px var(--red),0 0 22px var(--red)}
-h2{text-align:center;color:var(--gold)}
-h2::before,h2::after{content:" ✦ "}
-.box{border:1px solid #f2b84b66;box-shadow:0 0 14px #f2b84b33,inset 0 0 18px #e23b4e1a}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 10% 15%,#b3001255,transparent 40%),radial-gradient(circle at 90% 75%,#1565ff44,transparent 40%),repeating-linear-gradient(45deg,#ffffff06 0 1px,transparent 1px 24px),repeating-linear-gradient(-45deg,#ffffff06 0 1px,transparent 1px 24px);animation:glow 6s ease-in-out infinite alternate}
+header::before{content:"";display:block;height:16px;margin:-14px 0 8px;background:radial-gradient(circle,#d00018 0 3px,#d0001866 5px,transparent 8px) 0 0/54px 16px,radial-gradient(circle,#1565ff 0 3px,#1565ff66 5px,transparent 8px) 18px 0/54px 16px,radial-gradient(circle,#fff 0 3px,#ffffff66 5px,transparent 8px) 36px 0/54px 16px;animation:blink 1.2s ease-in-out infinite alternate}
+h1{color:#fff;text-shadow:0 0 8px var(--red),0 0 20px var(--blue)}
+header p{margin:8px 0;color:var(--mut)}
+h2{text-align:center;font-size:17px;margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid #ffffff22}
+h2::before,h2::after{content:" ✦ ";color:var(--red)}
+.box{text-align:center;border:1px solid #1565ff66;box-shadow:0 0 12px #1565ff33,inset 0 0 18px #b3001226}
+.box ul{list-style:none;padding:0;margin:0}
+.box li{padding:3px 0;border-bottom:1px solid #ffffff14}
+button,.btn{font-size:13px}
 button.on,.btn{box-shadow:0 0 12px var(--red)}
 .box img.me{animation:frame 3s ease-in-out infinite alternate}
 @keyframes glow{from{opacity:.6}to{opacity:1}}
 @keyframes blink{from{filter:brightness(.6)}to{filter:brightness(1.4)}}
-@keyframes frame{from{box-shadow:0 0 8px var(--red)}to{box-shadow:0 0 28px var(--gold)}}
+@keyframes frame{0%{box-shadow:0 0 12px var(--red)}50%{box-shadow:0 0 20px var(--blue)}100%{box-shadow:0 0 24px #fff}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important}}
 </style>
 </head>

@@ -69,16 +69,19 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:200px;z-ind
 summary{cursor:pointer;font-weight:700;padding:6px 0;border-bottom:1px solid #ffffff14}
 .wa{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:5;background:#25d366;color:#000;font-weight:700;padding:10px 16px;border-radius:30px;text-decoration:none;box-shadow:0 0 14px #25d366}
 nav{gap:4px;padding:8px}
-nav button{padding:8px 4px;font-size:12px}
+nav button{padding:8px 2px;font-size:11px;min-width:0;white-space:nowrap}
 .mepin{border-radius:50%;object-fit:cover;object-position:center 30%;border:3px solid #1565ff;box-shadow:0 0 12px #1565ff}
 .game{display:flex;align-items:center;justify-content:flex-start;gap:10px}
 .box .game img{width:38px;height:38px;flex:none;object-fit:cover;border-radius:10px;border:2px solid #1565ff;box-shadow:0 0 10px #1565ff,0 0 6px #ff1f35}
+.pay{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #ffffff14}
+.pay span{flex:1;text-align:right}
+.box .pay img{width:42px;height:42px;flex:none;object-fit:cover;border-radius:10px;border:2px solid #1565ff;box-shadow:0 0 10px #1565ff}
 </style>
 </head>
 <body>
 <header><div class="salawat">صلي علي النبي♥️✨</div><div class="brand"><div class="avatar"><img src="me.jpg" alt="صورة Mohamed Ahmed"><i id="dot" title="غير متصل"></i></div><h1>AKIRA STORE</h1></div><p>تراستيد، وساطة، وشحن ألعاب ومواقع أونلاين</p></header>
 <nav>
-<button data-p="p1" class="on">من أنا</button><button data-p="p2">الضمانات</button><button data-p="p3">المحادثة</button><button data-p="p4">الفيديوهات</button><button data-p="p5">مكاني</button>
+<button data-p="p1" class="on">من أنا</button><button data-p="p2">الضمانات</button><button data-p="p3">المحادثة</button><button data-p="p4">الفيديوهات</button><button data-p="p6">المدفوعات</button><button data-p="p5">مكاني</button>
 </nav>
 <main>
 <section id="p1">
@@ -130,6 +133,11 @@ nav button{padding:8px 4px;font-size:12px}
   <div class="row"><input id="vfile" type="file" accept="video/*"><button id="vadd">نشر</button></div></div>
  <div id="feed"></div>
 </section>
+<section id="p6" hidden>
+ <div class="box"><h2>طرق الدفع</h2>
+  <div class="pay"><img src="we.jpg" alt="" onerror="this.style.visibility='hidden'"><span>وي باي<br><bdi>01515483158</bdi></span><button class="copy">نسخ</button></div>
+  <small>حوّل من أي محفظة على رقم وي باي ده. الدفع على هذا الرقم فقط.</small></div>
+</section>
 <section id="p5" hidden>
  <div class="box"><h2>مكان التراستيد</h2>
   <div id="locCtl" hidden><button id="share">تشغيل مشاركة موقعي</button><br>
@@ -145,7 +153,7 @@ nav button{padding:8px 4px;font-size:12px}
 const $=id=>document.getElementById(id);
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
- ['p1','p2','p3','p4','p5'].forEach(p=>$(p).hidden=p!==b.dataset.p);
+ ['p1','p2','p3','p4','p5','p6'].forEach(p=>$(p).hidden=p!==b.dataset.p);
  document.querySelectorAll('video').forEach(v=>v.pause());
 });
 
@@ -153,6 +161,11 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
 const config={apiKey:"AIzaSyAVKOLzm-gBLufWP2ThNudUQd_1gYM2Lfg",authDomain:"akira-store-886b9.firebaseapp.com",projectId:"akira-store-886b9",appId:"1:599084604974:web:28d6745a4c3922406f09bf"};
 const ADMIN_UID="Umc5O9rP5LNXmliqq7AAdj1IwOd2";
 // ==============================================
+
+document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{
+ try{await navigator.clipboard.writeText('01515483158');b.textContent='تم النسخ ✓'}catch(e){b.textContent='انسخه يدوياً'}
+ setTimeout(()=>b.textContent='نسخ',1500);
+});
 
 if(config.apiKey==="PUT_HERE"){
  $('list').firstChild.textContent='الضمانات والمحادثة تعمل بعد ربط Firebase.';

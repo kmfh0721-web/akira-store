@@ -64,6 +64,8 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:200px;z-ind
 #feed .box{scroll-snap-align:start;min-height:100%}
 #feed video,#feed iframe{width:100%;height:55vh;border:0;border-radius:10px;background:#000;object-fit:contain}
 #feed p{margin:4px 0}
+summary{cursor:pointer;font-weight:700;padding:6px 0;border-bottom:1px solid #ffffff14}
+.wa{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:5;background:#25d366;color:#000;font-weight:700;padding:10px 16px;border-radius:30px;text-decoration:none;box-shadow:0 0 14px #25d366}
 </style>
 </head>
 <body>
@@ -84,12 +86,20 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:200px;z-ind
   هاتف آخر: <a href="tel:01557573158">01557573158</a><br>
   البريد الشخصي: <a href="mailto:mido5jsj5@gmail.com">mido5jsj5@gmail.com</a><br>بريد العمل: <a href="mailto:smedaw34@gmail.com">smedaw34@gmail.com</a><br>
   نبذة: شخص عادي مثل أي شخص، لكنه يكافح من أجل مستقبله وتحقيق النجاحات. لا حياة بدون نجاحات ♥️</p></div>
+ <div class="box"><h2>الأسئلة الشائعة</h2>
+  <details><summary>العمولة كام؟</summary><p>العمولة 100 جنيه.</p></details>
+  <details><summary>التعامل بياخد وقت قد إيه؟</summary><p>غالباً لا يزيد عن 30 دقيقة، ولو زاد لن يتعدى ساعة.</p></details>
+  <details><summary>لو عندي مشكلة أعمل إيه؟</summary><p>تواصل معنا من المحادثة أو واتساب على أرقامنا الرسمية.</p></details></div>
  <div class="box"><h2>تخصص الألعاب</h2><ul>
   <li>فري فاير (سيرفر الشرق الأوسط فقط)</li><li>ببجي العالمية</li><li>ببجي الكورية</li><li>ببجي الصينية</li><li>Call of Duty</li><li>Mobile Legends</li><li>وألعاب أخرى</li></ul></div>
  <div class="box"><h2>الخدمات</h2><p>شحن الألعاب، الوساطة في التعاملات، وشحن مواقع مثل تيك توك.</p></div>
 </section>
 
 <section id="p2" hidden>
+ <div class="box"><h2>سياسة التعامل</h2>
+  <p>١. لو البائع لم يسلّم أو الحساب مخالف للمتفق عليه، يسترد المشتري فلوسه كاملة بدون عمولة.</p>
+  <p>٢. لو طرف ألغى بعد استلام التراستيد، يتحمل العمولة (100 جنيه).</p>
+  <p>٣. قبل إتمام البيع، يسجل البائع فيديو ضمان وهو يحمل بطاقته ويقول: بعت حساب (كذا) يوم (كذا) بسعر (كذا) لـ AKIRA STORE. الفيديو يُحفظ بسرية ولا يُنشر.</p></div>
  <div class="box" id="upload" hidden><h2>إضافة ضمان</h2>
   <input id="title" placeholder="عنوان الضمان">
   <div class="row"><input id="file" type="file" accept="image/*"><button id="add">نشر</button></div></div>
@@ -112,7 +122,8 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:200px;z-ind
   <div class="row"><input id="vfile" type="file" accept="video/*"><button id="vadd">نشر</button></div></div>
  <div id="feed"></div>
 </section>
-<p style="text-align:center"><button id="owner">دخول المالك</button></p>
+<a class="wa" href="https://wa.me/201515483158" target="_blank" rel="noopener">واتساب</a>
+<p style="text-align:center;margin-bottom:70px"><button id="owner">دخول المالك</button></p>
 </main>
 
 <script type="module">

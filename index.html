@@ -60,15 +60,23 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:200px;z-ind
 .brand h1{flex:1;font-size:clamp(17px,5.6vw,38px);letter-spacing:.18em;white-space:nowrap;background:linear-gradient(90deg,#ff1f35,#2f7bff,#ff1f35) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 7px #7a3cff99);animation:flow 3s linear infinite alternate}
 @keyframes flow{from{background-position:0 0}to{background-position:200% 0}}
 @media(prefers-reduced-motion:reduce){.brand h1{animation:none}}
+#feed{height:80vh;overflow-y:auto;scroll-snap-type:y mandatory}
+#feed .box{scroll-snap-align:start;min-height:100%}
+#feed video,#feed iframe{width:100%;height:55vh;border:0;border-radius:10px;background:#000;object-fit:contain}
+#feed p{margin:4px 0}
 </style>
 </head>
 <body>
 <header><div class="salawat">صلي علي النبي♥️✨</div><div class="brand"><div class="avatar"><img src="me.jpg" alt="صورة Mohamed Ahmed"><i id="dot" title="غير متصل"></i></div><h1>AKIRA STORE</h1></div><p>تراستيد، وساطة، وشحن ألعاب ومواقع أونلاين</p></header>
 <nav>
-<button data-p="p1" class="on">من أنا</button><button data-p="p2">الضمانات</button><button data-p="p3">المحادثة</button>
+<button data-p="p1" class="on">من أنا</button><button data-p="p2">الضمانات</button><button data-p="p3">المحادثة</button><button data-p="p4">الفيديوهات</button>
 </nav>
 <main>
 <section id="p1">
+ <div class="box" style="border-color:#ff1f35"><h2>تحذير من النصابين</h2>
+  <p>أرقامنا الرسمية فقط:<br><bdi>01515483158</bdi> — <bdi>01557573158</bdi><br>أي رقم أو حساب آخر يدّعي أنه AKIRA STORE ليس تابعاً لنا.</p></div>
+ <div class="box"><h2>خطوات التعامل</h2>
+  <p>١. تواصل معنا واتفق على التفاصيل والعمولة.<br>٢. يسلّم الطرفان المطلوب للتراستيد.<br>٣. نتأكد من الحساب والمبلغ.<br>٤. يتم التسليم لكل طرف.</p></div>
  <div class="box"><h2>بيانات التراستيد والمبرمج</h2>
   <img class="me" src="me.jpg" alt="صورة Mohamed Ahmed">
   <p>المبرمج: <bdi>MOHAMED AHMED /D</bdi><br>التراستيد: <bdi>MOHAMED AHMED /D</bdi><br>
@@ -98,6 +106,12 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:200px;z-ind
   <div class="row"><input id="name" placeholder="اسمك"></div>
   <div class="row"><input id="text" placeholder="اكتب رسالتك" maxlength="500"><button id="send">إرسال</button></div></div>
 </section>
+<section id="p4" hidden>
+ <div class="box" id="vform" hidden><h2>إضافة فيديو</h2>
+  <input id="vtitle" placeholder="عنوان الفيديو">
+  <div class="row"><input id="vurl" dir="ltr" placeholder="videos/1.mp4 أو لينك يوتيوب/تيك توك"><button id="vadd">نشر</button></div></div>
+ <div id="feed"></div>
+</section>
 <p style="text-align:center"><button id="owner">دخول المالك</button></p>
 </main>
 
@@ -105,7 +119,8 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:200px;z-ind
 const $=id=>document.getElementById(id);
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
- ['p1','p2','p3'].forEach(p=>$(p).hidden=p!==b.dataset.p);
+ ['p1','p2','p3','p4'].forEach(p=>$(p).hidden=p!==b.dataset.p);
+ document.querySelectorAll('video').forEach(v=>v.pause());
 });
 
 // ====== ضع هنا بيانات مشروعك من Firebase ======
@@ -143,6 +158,7 @@ A.onAuthStateChanged(auth,u=>{
  $('rateBox').hidden=$('name').hidden=admin;
  if(admin){$('owner').textContent='خروج المالك';ownerPanel()}else openChat(uid);
  guarantees();
+ videos();
  presence();
 });
 
@@ -161,6 +177,57 @@ function presence(){
  }
 }
 
+// صوت الرسائل الجديدة (المتصفح يسمح به بعد أول لمسة للصفحة)
+let ac;
+addEventListener('pointerdown',()=>{ac??=new AudioContext();ac.resume()});
+function ding(){
+ if(!ac)return;
+ const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;
+ o.frequency.value=880;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.4);
+ o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.4);
+}
+
+// الفيديوهات
+function player(url){
+ const yt=url.match(/(?:youtu\.be\/|youtube\.com\/(?:shorts\/|watch\?v=))([\w-]{11})/);
+ const tt=url.match(/tiktok\.com\/.*\/video\/(\d+)/);
+ if(yt||tt){const f=el('iframe');f.loading='lazy';f.allowFullscreen=true;
+  f.src=yt?'https://www.youtube.com/embed/'+yt[1]:'https://www.tiktok.com/player/v1/'+tt[1];return f}
+ const v=el('video');v.src=url;v.controls=true;v.loop=true;v.playsInline=true;v.preload='metadata';return v;
+}
+$('vadd').onclick=()=>{
+ const url=$('vurl').value.trim();if(!url)return alert('اكتب اسم الملف أو اللينك');
+ F.addDoc(col('videos'),{url,title:$('vtitle').value.trim(),t:Date.now()})
+  .then(()=>$('vtitle').value=$('vurl').value='').catch(fail);
+};
+function videos(){
+ $('vform').hidden=!admin;
+ let stops=[];
+ F.onSnapshot(F.query(col('videos'),F.orderBy('t','desc')),s=>{
+  stops.forEach(x=>x());stops=[];
+  $('feed').replaceChildren(...s.docs.map(d=>{
+   const box=el('article','','box'),like=el('button','♥️ 0','like'),comments=el('div'),
+    row=el('div','','row'),input=el('input'),go=el('button','Comment');
+   let mine=false;
+   like.onclick=()=>{const r=ref('videos',d.id,'likes',uid);
+    (mine?F.deleteDoc(r):F.setDoc(r,{v:1})).catch(fail)};
+   input.placeholder='اكتب رأيك';input.maxLength=300;
+   go.onclick=()=>{const text=input.value.trim();if(!text)return;
+    F.addDoc(col('videos',d.id,'comments'),{uid,text,t:Date.now()}).then(()=>input.value='').catch(fail)};
+   row.append(input,go);
+   stops.push(F.onSnapshot(col('videos',d.id,'likes'),l=>{
+    mine=l.docs.some(x=>x.id===uid);like.textContent='♥️ '+l.size;like.classList.toggle('on',mine)}));
+   stops.push(F.onSnapshot(F.query(col('videos',d.id,'comments'),F.orderBy('t')),c=>{
+    comments.replaceChildren(...c.docs.map(x=>{const p=el('p',x.data().text);
+     if(admin){const del=el('button','حذف');del.onclick=()=>F.deleteDoc(x.ref).catch(fail);p.append(' ',del)}
+     return p}))}));
+   box.append(el('h3',d.data().title),player(d.data().url),like,comments,row);
+   if(admin){const del=el('button','حذف الفيديو');del.onclick=()=>confirm('حذف الفيديو؟')&&F.deleteDoc(d.ref).catch(fail);box.append(del)}
+   return box}));
+  if(s.empty)$('feed').append(el('div','لا توجد فيديوهات بعد.','box'));
+ },()=>{$('feed').replaceChildren(el('div','تعذر تحميل الفيديوهات.','box'))});
+}
+
 // التقييم
 for(let i=1;i<=5;i++){const b=el('button','☆');b.ariaLabel=i+' نجوم';
  b.onclick=()=>F.setDoc(ref('ratings',uid),{stars:i}).then(()=>{
@@ -172,7 +239,10 @@ function ownerPanel(){
  F.onSnapshot(col('ratings'),s=>{
   const n=s.size,avg=n?s.docs.reduce((t,d)=>t+d.data().stars,0)/n:0;
   $('summary').textContent=n?`التقييم العام: ${avg.toFixed(1)} من 5 (${n} تقييم)`:'لا توجد تقييمات بعد.'});
+ let ready=false;
  F.onSnapshot(F.query(col('chats'),F.orderBy('t','desc')),s=>{
+  if(ready&&s.docChanges().some(c=>c.type!=='removed'&&!c.doc.metadata.hasPendingWrites))ding();
+  ready=true;
   $('chats').replaceChildren(...s.docs.map(d=>{const b=el('button',d.data().name+': '+d.data().last.slice(0,30));
    b.style.cssText='display:block;width:100%;margin-top:6px';
    b.onclick=()=>{openChat(d.id);$('who').textContent='محادثة مع '+d.data().name};return b}))});
@@ -181,7 +251,10 @@ function ownerPanel(){
 // المحادثة: كل عميل يرى محادثته مع المالك فقط
 function openChat(id){
  chatId=id;stopChat?.();
+ let ready=false;
  stopChat=F.onSnapshot(F.query(col('chats',id,'msgs'),F.orderBy('t')),s=>{
+  if(!admin&&ready&&s.docChanges().some(c=>c.type==='added'&&c.doc.data().from!==uid))ding();
+  ready=true;
   $('msgs').replaceChildren(...s.docs.map(d=>{const x=d.data(),who=x.from===uid?'أنا':admin?'العميل':'AKIRA';
    return el('div',who+': '+x.text,'m'+(x.from===uid?' me':''))}));
   $('msgs').scrollTop=1e9});

@@ -50,6 +50,8 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:200px;z-ind
 @keyframes waves{from{background-position:0 30px,0 55px,0 90px}to{background-position:1200px 30px,-900px 55px,900px 90px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
 .salawat{font-weight:700;font-size:15px;margin:-10px 0 10px;text-shadow:0 0 8px var(--blue),0 0 16px var(--red)}
+#msgs .m{align-self:stretch;max-width:100%;flex-shrink:0;text-align:right;border-radius:6px;border-right:3px solid var(--blue)}
+#msgs .m.me{border-right-color:var(--red);background:#1a0a0d}
 </style>
 </head>
 <body>
@@ -156,7 +158,8 @@ function ownerPanel(){
 function openChat(id){
  chatId=id;stopChat?.();
  stopChat=F.onSnapshot(F.query(col('chats',id,'msgs'),F.orderBy('t')),s=>{
-  $('msgs').replaceChildren(...s.docs.map(d=>el('div',d.data().text,'m'+(d.data().from===uid?' me':''))));
+  $('msgs').replaceChildren(...s.docs.map(d=>{const x=d.data(),who=x.from===uid?'أنا':admin?'العميل':'AKIRA';
+   return el('div',who+': '+x.text,'m'+(x.from===uid?' me':''))}));
   $('msgs').scrollTop=1e9});
 }
 $('send').onclick=async()=>{

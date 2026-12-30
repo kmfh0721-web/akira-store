@@ -301,11 +301,11 @@ $('exact').onchange=send;
 addEventListener('pagehide',()=>{if(watch!==null)stopShare()});
 function place(){
  $('locCtl').hidden=!admin;
- let d,map,dot;
+ let d,map,dot,seen=0;
  const paint=()=>{
-  const live=d&&Date.now()-d.t<600000;
+  const live=d&&Date.now()-seen<600000;
   $('map').hidden=!live;
-  $('locNote').textContent=live?'مباشر — آخر تحديث: '+new Date(d.t).toLocaleTimeString('ar-EG'):'المشاركة متوقفة حالياً.';
+  $('locNote').textContent=live?'مباشر — آخر تحديث: '+new Date(seen).toLocaleTimeString('ar-EG'):'المشاركة متوقفة حالياً.';
   if(!live||$('p5').hidden||!window.L)return;
   const at=[d.lat,d.lng];
   if(!map){
@@ -315,7 +315,7 @@ function place(){
   }
   map.invalidateSize();dot.setLatLng(at);map.panTo(at);
  };
- F.onSnapshot(ref('location','owner'),x=>{d=x.data();paint()},()=>{$('locNote').textContent='تعذر تحميل الموقع.'});
+ F.onSnapshot(ref('location','owner'),x=>{d=x.data();seen=Date.now();paint()},()=>{$('locNote').textContent='تعذر تحميل الموقع.'});
  document.querySelector('[data-p="p5"]').addEventListener('click',paint);
  setInterval(paint,30000);
 }

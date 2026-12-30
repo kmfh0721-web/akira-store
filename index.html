@@ -149,10 +149,10 @@ A.onAuthStateChanged(auth,u=>{
 // حالة صاحب المتجر: أزرق = فاتح، أحمر = قافل
 function setStatus(on){return F.setDoc(ref('status','owner'),{on,t:Date.now()}).catch(()=>{})}
 function presence(){
- let last;
- const paint=()=>{const on=!!last&&last.on&&Date.now()-last.t<90000;
+ let last,seen=0;
+ const paint=()=>{const on=!!last&&last.on&&Date.now()-seen<90000;
   $('dot').classList.toggle('on',on);$('dot').title=on?'متصل الآن':'غير متصل'};
- F.onSnapshot(ref('status','owner'),d=>{last=d.data();paint()},()=>{});
+ F.onSnapshot(ref('status','owner'),d=>{last=d.data();seen=Date.now();paint()},()=>{});
  setInterval(paint,15000);
  if(admin){
   const beat=()=>setStatus(document.visibilityState==='visible');
@@ -190,7 +190,7 @@ $('send').onclick=async()=>{
  const text=$('text').value.trim();if(!text||!chatId)return;
  try{
   if(!admin)await F.setDoc(ref('chats',chatId),{name:$('name').value.trim().slice(0,30)||'عميل',last:text,t:Date.now()});
-  await F.addDoc(col('chats',chatId,'msgs'),{from:uid,text,t:Date.now()});
+  await F.addDoc(col('chats',chatId,'msgs'),{from:uid,text,t:F.serverTimestamp()});
   $('text').value='';
  }catch(e){fail(e)}
 };

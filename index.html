@@ -432,7 +432,10 @@ function place(){
   const at=[d.lat,d.lng];
   if(!map){
    map=L.map('map').setView(at,16);
-   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
+   const esri=n=>L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/'+n+'/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:18,attribution:'Tiles © Esri'});
+   const sat=L.layerGroup([esri('World_Imagery'),esri('Reference/World_Boundaries_and_Places')]).addTo(map);
+   const street=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'});
+   L.control.layers({'قمر صناعي':sat,'شوارع':street}).addTo(map);
    dot=L.marker(at,{icon:L.icon({iconUrl:'me.jpg',iconSize:[48,48],iconAnchor:[24,24],className:'mepin'})}).addTo(map);
   }
   map.invalidateSize();dot.setLatLng(at);map.panTo(at);

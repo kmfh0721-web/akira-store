@@ -33,7 +33,6 @@ small{color:var(--mut)}
 a{color:var(--gold)}
 /* أنوار وزخرفة */
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 10% 15%,#b3001255,transparent 40%),radial-gradient(circle at 90% 75%,#1565ff44,transparent 40%),repeating-linear-gradient(45deg,#ffffff06 0 1px,transparent 1px 24px),repeating-linear-gradient(-45deg,#ffffff06 0 1px,transparent 1px 24px);animation:glow 6s ease-in-out infinite alternate}
-header::before{content:"";display:block;height:16px;margin:-14px 0 8px;background:radial-gradient(circle,#d00018 0 3px,#d0001866 5px,transparent 8px) 0 0/54px 16px,radial-gradient(circle,#1565ff 0 3px,#1565ff66 5px,transparent 8px) 18px 0/54px 16px,radial-gradient(circle,#fff 0 3px,#ffffff66 5px,transparent 8px) 36px 0/54px 16px;animation:blink 1.2s ease-in-out infinite alternate}
 h1{color:#fff;text-shadow:0 0 8px var(--red),0 0 20px var(--blue)}
 header p{margin:8px 0;color:var(--mut)}
 h2{text-align:center;font-size:17px;margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid #ffffff22}
@@ -45,13 +44,16 @@ button,.btn{font-size:13px}
 button.on,.btn{box-shadow:0 0 12px var(--red)}
 .box img.me{animation:frame 3s ease-in-out infinite alternate}
 @keyframes glow{from{opacity:.6}to{opacity:1}}
-@keyframes blink{from{filter:brightness(.6)}to{filter:brightness(1.4)}}
 @keyframes frame{0%{box-shadow:0 0 12px var(--red)}50%{box-shadow:0 0 20px var(--blue)}100%{box-shadow:0 0 24px #fff}}
-@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important}}
+/* أمواج ورا الكتابة */
+body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:200px;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='160' preserveAspectRatio='none'%3E%3Cpath d='M0 80Q150 20 300 80T600 80V160H0Z' fill='%23b30012' fill-opacity='.45'/%3E%3C/svg%3E") 0 30px/600px 160px repeat-x,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='160' preserveAspectRatio='none'%3E%3Cpath d='M0 80Q150 20 300 80T600 80V160H0Z' fill='%231565ff' fill-opacity='.4'/%3E%3C/svg%3E") 0 55px/450px 160px repeat-x,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='160' preserveAspectRatio='none'%3E%3Cpath d='M0 80Q150 20 300 80T600 80V160H0Z' fill='%23ffffff' fill-opacity='0'/%3E%3C/svg%3E") 0 90px/300px 160px repeat-x;animation:waves 12s linear infinite}
+@keyframes waves{from{background-position:0 30px,0 55px,0 90px}to{background-position:1200px 30px,-900px 55px,900px 90px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+.salawat{font-weight:700;font-size:15px;margin:-10px 0 10px;text-shadow:0 0 8px var(--blue),0 0 16px var(--red)}
 </style>
 </head>
 <body>
-<header><h1>AKIRA STORE</h1><p>تراستيد، وساطة، وشحن ألعاب ومواقع أونلاين</p></header>
+<header><div class="salawat">صلي علي النبي♥️✨</div><h1>AKIRA STORE</h1><p>تراستيد، وساطة، وشحن ألعاب ومواقع أونلاين</p></header>
 <nav>
 <button data-p="p1" class="on">من أنا</button><button data-p="p2">الضمانات</button><button data-p="p3">المحادثة</button>
 </nav>

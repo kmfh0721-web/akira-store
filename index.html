@@ -137,6 +137,23 @@ nav button{padding:8px 2px;font-size:11px;min-width:0;white-space:nowrap}
  <div class="box"><h2>طرق الدفع</h2>
   <div class="pay"><img src="we.jpg" alt="" onerror="this.style.visibility='hidden'"><span>وي باي<br><bdi>01515483158</bdi></span><button class="copy">نسخ</button></div>
   <small>حوّل من أي محفظة على رقم وي باي ده. الدفع على هذا الرقم فقط.</small></div>
+ <div class="box"><h2>اشحن بنفسك</h2>
+  <button class="btn" id="glogin">سجّل بجوجل</button>
+  <div id="me" hidden><p id="hello"></p>
+   <div class="row"><input id="phone" inputmode="tel" maxlength="11" placeholder="رقم موبايلك"><button id="savePhone">ربط</button></div>
+   <h3>رصيدك: <span id="bal">0</span> جنيه</h3>
+   <h3>شحن رصيد حسابي</h3><small>حوّل على وي باي اللي فوق، وبعدين ابعت الطلب.</small>
+   <div class="row"><input id="amount" type="number" min="1" placeholder="المبلغ"></div>
+   <div class="row"><input id="from" inputmode="tel" maxlength="11" placeholder="الرقم اللي حوّلت منه"><button id="topup">إرسال</button></div>
+   <h3>شحن ببجي</h3>
+   <select id="pack" style="width:100%;padding:8px"></select>
+   <div class="row"><input id="player" inputmode="numeric" maxlength="15" placeholder="اكتب الأيدي بتاعك"></div>
+   <label><input type="checkbox" id="agree" style="width:auto"> أسمح للموقع يخصم السعر من رصيدي</label><br>
+   <button class="btn" id="order">اطلب الشدات</button>
+   <div id="mine"></div></div></div>
+ <div class="box" id="boss" hidden><h2>طلبات العملاء</h2>
+  <div class="row"><input id="uc" type="number" placeholder="عدد الشدات"><input id="price" type="number" placeholder="السعر"><button id="addPack">إضافة</button></div>
+  <div id="packs"></div><div id="pt"></div><div id="po"></div></div>
 </section>
 <section id="p5" hidden>
  <div class="box"><h2>مكان التراستيد</h2>
@@ -201,7 +218,82 @@ A.onAuthStateChanged(auth,u=>{
  visitors();
  presence();
  place();
+ wallet();
 });
+
+// المحفظة وشحن ببجي (الرصيد يعدّله المالك فقط)
+function wallet(){
+ const user=auth.currentUser,g=user.providerData.some(p=>p.providerId==='google.com');
+ const ST={pending:'قيد المراجعة',done:'تم ✓',rejected:'مرفوض'};
+ let packs=[],bal=0,list={topups:[],orders:[]};
+ const text=(t,x)=>t==='topups'?`شحن رصيد ${x.amount} جنيه`:`${x.uc} شدة (${x.price} جنيه) — ID ${x.player}`;
+ $('glogin').hidden=g||admin;$('me').hidden=!g||admin;$('boss').hidden=!admin;
+ $('glogin').onclick=async()=>{
+  const p=new A.GoogleAuthProvider();
+  try{await A.linkWithPopup(user,p)}
+  catch(e){
+   if(e.code!=='auth/credential-already-in-use')return fail(e);
+   try{await A.signInWithCredential(auth,A.GoogleAuthProvider.credentialFromError(e))}catch(x){return fail(x)}
+  }
+  location.reload();
+ };
+ F.onSnapshot(col('packs'),s=>{
+  packs=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.price-b.price);
+  $('pack').replaceChildren(...packs.map(p=>{const o=el('option',`${p.uc} شدة — ${p.price} جنيه`);o.value=p.id;return o}));
+  if(admin)$('packs').replaceChildren(...packs.map(p=>{const b=el('button',`حذف ${p.uc} شدة / ${p.price} ج`);
+   b.onclick=()=>F.deleteDoc(ref('packs',p.id)).catch(fail);return b}));
+ },()=>{});
+
+ if(admin){
+  $('addPack').onclick=()=>{const uc=+$('uc').value,price=+$('price').value;
+   if(!(uc>0&&price>0))return alert('اكتب العدد والسعر');
+   F.addDoc(col('packs'),{uc,price}).then(()=>$('uc').value=$('price').value='').catch(fail)};
+  const settle=(t,id,ok)=>F.runTransaction(db,async tx=>{
+   const r=ref(t,id),x=(await tx.get(r)).data();
+   if(x.status!=='pending')return;
+   if(ok){
+    const w=ref('wallets',x.uid),have=(await tx.get(w)).data()?.bal||0;
+    const next=t==='topups'?have+x.amount:have-x.price;
+    if(next<0)throw new Error('رصيد العميل لا يكفي');
+    tx.set(w,{bal:next});
+   }
+   tx.update(r,{status:ok?'done':'rejected'});
+  }).catch(fail);
+  for(const [t,box] of [['topups','pt'],['orders','po']])
+   F.onSnapshot(F.query(col(t),F.where('status','==','pending')),s=>$(box).replaceChildren(...s.docs.map(d=>{
+    const x=d.data(),p=el('p',`${x.name}: ${text(t,x)}${t==='topups'?' من '+x.from:''} `);
+    const yes=el('button',t==='topups'?'وصل المبلغ':'تم الشحن'),no=el('button','رفض');
+    yes.onclick=()=>confirm('متأكد؟')&&settle(t,d.id,true);
+    no.onclick=()=>confirm('رفض الطلب؟')&&settle(t,d.id,false);
+    p.append(yes,' ',no);return p})),fail);
+  return;
+ }
+ if(!g)return;
+
+ const name=user.providerData.find(p=>p.providerId==='google.com').email;
+ $('hello').textContent=name;
+ F.getDoc(ref('users',uid)).then(d=>$('phone').value=d.data()?.phone||'').catch(()=>{});
+ $('savePhone').onclick=()=>{const phone=$('phone').value.trim();
+  if(!/^01[0125]\d{8}$/.test(phone))return alert('رقم غير صحيح');
+  F.setDoc(ref('users',uid),{email:name,phone}).then(()=>alert('تم ربط الرقم')).catch(fail)};
+ F.onSnapshot(ref('wallets',uid),d=>{bal=d.data()?.bal||0;$('bal').textContent=bal},()=>{});
+ for(const t of ['topups','orders'])
+  F.onSnapshot(F.query(col(t),F.where('uid','==',uid)),s=>{
+   list[t]=s.docs.map(d=>({...d.data(),kind:t}));
+   $('mine').replaceChildren(...[...list.topups,...list.orders].sort((a,b)=>b.t-a.t).map(x=>el('p',text(x.kind,x)+' — '+ST[x.status])));
+  },()=>{});
+ const send=(t,data,msg)=>F.addDoc(col(t),{...data,uid,name,status:'pending',t:Date.now()}).then(()=>alert(msg)).catch(fail);
+ $('topup').onclick=()=>{const amount=+$('amount').value,from=$('from').value.trim();
+  if(!(amount>0)||!/^01[0125]\d{8}$/.test(from))return alert('اكتب المبلغ ورقم التحويل صح');
+  send('topups',{amount,from},'وصل طلبك، الرصيد يتضاف بعد التأكد من التحويل').then(()=>$('amount').value='')};
+ $('order').onclick=()=>{const p=packs.find(x=>x.id===$('pack').value),player=$('player').value.trim();
+  if(!p)return alert('لا توجد باقات حالياً');
+  if(!/^\d{5,15}$/.test(player))return alert('اكتب الأيدي صح');
+  if(!$('agree').checked)return alert('لازم توافق على الخصم');
+  const held=list.orders.filter(x=>x.status==='pending').reduce((a,x)=>a+x.price,0);
+  if(bal-held<p.price)return alert('رصيدك لا يكفي');
+  send('orders',{player,pack:p.id,uc:p.uc,price:p.price},'وصل طلبك').then(()=>$('agree').checked=false)};
+}
 
 // حالة صاحب المتجر: أزرق = فاتح، أحمر = قافل
 function setStatus(on){return F.setDoc(ref('status','owner'),{on,t:Date.now()}).catch(()=>{})}

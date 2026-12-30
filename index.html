@@ -80,6 +80,7 @@ nav button{padding:8px 4px;font-size:12px}
 </nav>
 <main>
 <section id="p1">
+ <div class="box" id="visits" hidden></div>
  <div class="box" style="border-color:#ff1f35"><h2>تحذير من النصابين</h2>
   <p>أرقامنا الرسمية فقط:<br><bdi>01515483158</bdi> — <bdi>01557573158</bdi><br>أي رقم أو حساب آخر يدّعي أنه AKIRA STORE ليس تابعاً لنا.</p></div>
  <div class="box"><h2>خطوات التعامل</h2>
@@ -182,6 +183,7 @@ A.onAuthStateChanged(auth,u=>{
  if(admin){$('owner').textContent='خروج المالك';ownerPanel()}else openChat(uid);
  guarantees();
  videos();
+ visitors();
  presence();
  place();
 });
@@ -318,6 +320,14 @@ function place(){
  F.onSnapshot(ref('location','owner'),x=>{d=x.data();seen=Date.now();paint()},()=>{$('locNote').textContent='تعذر تحميل الموقع.'});
  document.querySelector('[data-p="p5"]').addEventListener('click',paint);
  setInterval(paint,30000);
+}
+
+// عداد الزوار: كل متصفح يتحسب مرة واحدة
+function visitors(){
+ if(!admin)return F.setDoc(ref('visits',uid),{t:F.serverTimestamp()}).catch(()=>{});
+ $('visits').hidden=false;$('visits').textContent='عدد الزوار: ...';
+ F.onSnapshot(col('visits'),s=>$('visits').textContent='عدد الزوار: '+s.size,
+  ()=>$('visits').textContent='تعذر تحميل عدد الزوار.');
 }
 
 // التقييم

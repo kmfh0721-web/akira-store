@@ -78,24 +78,14 @@ nav button{padding:8px 2px;font-size:11px;min-width:0;white-space:nowrap}
 .pay span{flex:1;text-align:right}
 .box .pay img{width:42px;height:42px;flex:none;object-fit:cover;border-radius:10px;border:2px solid #1565ff;box-shadow:0 0 10px #1565ff}
 .price-catalog table{width:100%;border-collapse:collapse;margin:8px 0 20px}.price-catalog th,.price-catalog td{padding:8px;border:1px solid #ffffff22}.price-catalog th{background:#b3001233}.price-catalog h3{display:flex;align-items:center;justify-content:center;gap:9px}.game-icon{display:inline-block;object-fit:cover;vertical-align:middle;width:38px;height:38px;border:1px solid #1565ff;border-radius:9px;box-shadow:0 0 9px #1565ff88;background:#090910}.price-catalog p{color:var(--mut)}
-</style>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-<style>
-.app{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--tx,#fff);text-decoration:none;font-size:13px;flex:1;animation:float 3s ease-in-out infinite}
-.app i{display:grid;place-items:center;width:64px;height:64px;border-radius:18px;font-size:34px;margin:0!important;transition:transform .2s}
-.app:active i,.app:hover i{transform:scale(1.15) rotate(-6deg)}
-.ig i{background:radial-gradient(circle at 30% 107%,#fdf497 0 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%);box-shadow:0 6px 18px #d6249f66}
-.tt i{background:#000;color:#fff!important;text-shadow:-2px -1px #25f4ee;box-shadow:0 6px 18px #25f4ee55}
-.sc i{background:#fffc00;color:#fff!important;-webkit-text-stroke:2px #000;box-shadow:0 6px 18px #fffc0066}
-.tt{animation-delay:.3s}.sc{animation-delay:.6s}
-@keyframes float{50%{transform:translateY(-6px)}}
-@media (prefers-reduced-motion:reduce){.app{animation:none}}
+nav{flex-wrap:wrap}
+nav button{flex:1 1 22%}
 </style>
 </head>
 <body>
 <header><div class="salawat">صلي علي النبي♥️✨</div><div class="brand"><div class="avatar"><img src="me.jpg" alt="صورة Mohamed Ahmed"><i id="dot" title="غير متصل"></i></div><h1>AKIRA STORE</h1></div><p>تراستيد، وساطة، وشحن ألعاب ومواقع أونلاين</p></header>
 <nav>
-<button data-p="p1" class="on">من أنا</button><button data-p="p2">الضمانات</button><button data-p="p3">المحادثة</button><button data-p="p4">الفيديوهات</button><button data-p="p6">المدفوعات</button><button data-p="p5">مكاني</button>
+<button data-p="p1" class="on">من أنا</button><button data-p="p2">الضمانات</button><button data-p="p3">المحادثة</button><button data-p="p4">الفيديوهات</button><button data-p="p6">المدفوعات</button><button data-p="p5">مكاني</button><button data-p="p7">عروض🚩</button>
 </nav>
 <main>
 <section id="p1">
@@ -107,26 +97,20 @@ nav button{padding:8px 2px;font-size:11px;min-width:0;white-space:nowrap}
  <div class="box"><h2>بيانات التراستيد والمبرمج</h2>
   <img class="me" src="me.jpg" alt="صورة Mohamed Ahmed">
   <p>المبرمج: <bdi>MOHAMED AHMED /D</bdi><br>التراستيد: <bdi>MOHAMED AHMED /D</bdi><br>
-  الهاتف: <i class="fa-solid fa-phone" style="color:#34c759;margin-inline-end:6px" aria-hidden="true"></i><a href="tel:01515483158">01515483158</a><br>
-  هاتف آخر: <i class="fa-solid fa-phone" style="color:#34c759;margin-inline-end:6px" aria-hidden="true"></i><a href="tel:01557573158">01557573158</a><br>
-  البريد الشخصي: <i class="fa-solid fa-envelope" style="color:#ea4335;margin-inline-end:6px" aria-hidden="true"></i><a href="mailto:mido5jsj5@gmail.com">mido5jsj5@gmail.com</a><br>بريد العمل: <i class="fa-solid fa-envelope" style="color:#ea4335;margin-inline-end:6px" aria-hidden="true"></i><a href="mailto:smedaw34@gmail.com">smedaw34@gmail.com</a><br>
-  <span style="display:block;text-align:center;color:var(--gold,#f2b84b);font-size:20px;font-weight:700;margin-top:10px">﴿ وَأَن لَّيْسَ لِلْإِنسَانِ إِلَّا مَا سَعَىٰ ﴾</span><small style="display:block;text-align:center">سورة النجم، الآية 39</small></p></div>
+  الهاتف: <a href="tel:01515483158">01515483158</a><br>
+  هاتف آخر: <a href="tel:01557573158">01557573158</a><br>
+  البريد الشخصي: <a href="mailto:mido5jsj5@gmail.com">mido5jsj5@gmail.com</a><br>بريد العمل: <a href="mailto:smedaw34@gmail.com">smedaw34@gmail.com</a><br>
+  نبذة: شخص عادي مثل أي شخص، لكنه يكافح من أجل مستقبله وتحقيق النجاحات. لا حياة بدون نجاحات ♥️</p></div>
  <div class="box"><h2>الأسئلة الشائعة</h2>
   <details><summary>العمولة كام؟</summary><p>العمولة 100 جنيه.</p></details>
   <details><summary>التعامل بياخد وقت قد إيه؟</summary><p>غالباً لا يزيد عن 30 دقيقة، ولو زاد لن يتعدى ساعة.</p></details>
   <details><summary>لو عندي مشكلة أعمل إيه؟</summary><p>تواصل معنا من المحادثة أو واتساب على أرقامنا الرسمية.</p></details></div>
  <div class="box"><h2>تخصص الألعاب</h2><ul>
-  <li class="game"><img src="ff.jpg" alt="" onerror="this.style.visibility='hidden'"><span>فري فاير (سيرفر الشرق الأوسط فقط)</span></li><li class="game"><img src="pubg.jpg" alt="" onerror="this.style.visibility='hidden'"><span>ببجي العالمية</span></li><li class="game"><img src="pubgkr.jpg" alt="" onerror="this.style.visibility='hidden'"><span>ببجي الكورية</span></li><li class="game"><img src="pubgcn.jpg" alt="" onerror="this.style.visibility='hidden'"><span>ببجي الصينية</span></li><li class="game"><img src="cod.jpg" alt="" onerror="this.style.visibility='hidden'"><span>Call of Duty</span></li><li class="game"><img src="ml.jpg" alt="" onerror="this.style.visibility='hidden'"><span>Mobile Legends</span></li><li>وألعاب أخرى</li></ul></div>
- <div class="box"><h2>تابعنا</h2>
-  <div class="row" style="flex-wrap:wrap"><a class="app ig" aria-label="إنستجرام" href="https://www.instagram.com/tem__kings___mimo" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" style="color:#fff;margin-inline-end:6px" aria-hidden="true"></i>إنستجرام</a>
-  <a class="app tt" aria-label="تيك توك" href="https://www.tiktok.com/@77akira.8" target="_blank" rel="noopener"><i class="fa-brands fa-tiktok" style="color:#fff;margin-inline-end:6px" aria-hidden="true"></i>تيك توك</a>
-  <a class="app sc" aria-label="سناب شات" href="https://www.snapchat.com/add/a.kira77" target="_blank" rel="noopener"><i class="fa-brands fa-snapchat" style="color:#fffc00;margin-inline-end:6px" aria-hidden="true"></i>سناب شات</a></div></div>
+  <li class="game"><img src="ff.jpg" alt="" onerror="this.style.visibility='hidden'"><span>فري فاير (سيرفر الشرق الأوسط فقط)</span></li><li class="game"><img src="pubg.jpg" alt="" onerror="this.style.visibility='hidden'"><span>ببجي العالمية</span></li><li class="game"><img src="pubgkr.jpg" alt="" onerror="this.style.visibility='hidden'"><span>ببجي الكورية</span></li><li class="game"><img src="pubgcn.jpg" alt="" onerror="this.style.visibility='hidden'"><span>ببجي الصينية</span></li><li class="game"><img src="cod.jpg" alt="" onerror="this.style.visibility='hidden'"><span>Call of Duty</span></li><li class="game"><img src="ml.jpg" alt="" onerror="this.style.visibility='hidden'"><span>Mobile Legends</span></li><li class="game"><img src="pes.jpg" alt="" onerror="this.style.visibility='hidden'"><span>بيس موبايل (PES)</span></li><li>وألعاب أخرى</li></ul></div>
  <div class="box"><h2>الخدمات</h2><p>شحن الألعاب، الوساطة في التعاملات، وشحن مواقع مثل تيك توك.</p></div>
 </section>
 
 <section id="p2" hidden>
- <div class="box"><p>من أجل الثقة والسهولة في التعامل، وعدم الخوف أو القلق من محاولات النصب، حطيت لك فوق اختصار لصفحة <b>(مكاني)</b>، فيها مكاني مباشر، ودي بتفضل شغالة طول فترة التعامل ❣️✨</p>
-  <button class="btn" onclick="document.querySelector('[data-p=p5]').click()">📍 شوف مكاني</button></div>
  <div class="box"><h2>سياسة التعامل</h2>
   <p>١. لو البائع لم يسلّم أو الحساب مخالف للمتفق عليه، يسترد المشتري فلوسه كاملة بدون عمولة.</p>
   <p>٢. لو طرف ألغى بعد استلام التراستيد، يتحمل العمولة (100 جنيه).</p>
@@ -171,15 +155,16 @@ nav button{padding:8px 2px;font-size:11px;min-width:0;white-space:nowrap}
    <label><input type="checkbox" id="agree" style="width:auto"> أسمح للموقع يخصم السعر من رصيدي</label><br>
    <button class="btn" id="order">اطلب الشدات</button>
    <div id="mine"></div></div></div>
- <div class="box" id="boss" hidden><h2>طلبات العملاء</h2>
-  <div class="row"><input id="uc" type="number" placeholder="عدد الشدات"><input id="price" type="number" placeholder="السعر"><button id="addPack">إضافة</button></div>
-  <div id="packs"></div><div id="pt"></div><div id="po"></div></div>
-<h2>الباقات الحالية وأسعارها ✨</h2><small>افتح اللعبة، واضغط على الباقة لطلبها واتساب.</small>
-<details class="box price-catalog"><summary><b><img class="game-icon" src="pubg.jpg" alt=""> ببجي العالمية (هذه الباقه متاحه لببجي الصينيه والكوريه ايضآ)</b></summary><table><thead><tr><th>شدات</th><th>السعر (جنيه)</th></tr></thead><tbody><tr><td>60</td><td>65</td></tr><tr><td>325</td><td>285</td></tr><tr><td>660</td><td>570</td></tr><tr><td>1800</td><td>1420</td></tr><tr><td>3850</td><td>2825</td></tr><tr><td>8100</td><td>5630</td></tr><tr><td>16200</td><td>11260</td></tr></tbody></table></details>
-<details class="box price-catalog"><summary><b><img class="game-icon" src="ff.jpg" alt=""> فري فاير</b></summary><table><thead><tr><th>جواهر</th><th>السعر (جنيه)</th></tr></thead><tbody><tr><td>100</td><td>75</td></tr><tr><td>210</td><td>130</td></tr><tr><td>520</td><td>310</td></tr><tr><td>1060</td><td>560</td></tr><tr><td>2200</td><td>1080</td></tr></tbody></table></details>
-<details class="box price-catalog"><summary><b><img class="game-icon" src="cod.jpg" alt=""> Call of Duty</b></summary><table><thead><tr><th>CP</th><th>السعر (جنيه)</th></tr></thead><tbody><tr><td>420</td><td>290</td></tr><tr><td>880</td><td>580</td></tr><tr><td>2400</td><td>1447</td></tr><tr><td>5000</td><td>2894</td></tr><tr><td>10800</td><td>5787</td></tr></tbody></table></details>
-<details class="box price-catalog"><summary><b><img class="game-icon" src="ml.jpg" alt=""> Mobile Legends</b></summary><table><thead><tr><th>ماسات</th><th>السعر (جنيه)</th></tr></thead><tbody><tr><td>155</td><td>138.40</td></tr><tr><td>311</td><td>276.80</td></tr><tr><td>949</td><td>829.91</td></tr><tr><td>1617</td><td>1383.51</td></tr><tr><td>3331</td><td>2766.52</td></tr><tr><td>6718</td><td>5533.04</td></tr></tbody></table></details>
-<p>هذه اسعار مناصفه مثل ميدسباي وzstore.</p>
+ <div class="box" id="boss" hidden><h2>إدارة باقات الألعاب</h2>
+  <p><small>أضف باقات كل لعبة بشكل مستقل. الباقات القديمة الموجودة في Firebase ستظهر ضمن ببجي تلقائياً.</small></p>
+  <div id="gamePackAdmin">
+   <div class="box game-pack-admin" data-game="pubg"><h3>ببجي العالمية</h3><div class="row"><input class="pack-qty" type="number" min="1" placeholder="عدد الشدات"><input class="pack-price" type="number" min="0.01" step="0.01" placeholder="السعر بالجنيه"><button class="add-game-pack">إضافة</button></div><div class="game-pack-list"></div></div>
+   <div class="box game-pack-admin" data-game="freefire"><h3>فري فاير</h3><div class="row"><input class="pack-qty" type="number" min="1" placeholder="عدد الجواهر"><input class="pack-price" type="number" min="0.01" step="0.01" placeholder="السعر بالجنيه"><button class="add-game-pack">إضافة</button></div><div class="game-pack-list"></div></div>
+   <div class="box game-pack-admin" data-game="cod"><h3>Call of Duty</h3><div class="row"><input class="pack-qty" type="number" min="1" placeholder="عدد CP"><input class="pack-price" type="number" min="0.01" step="0.01" placeholder="السعر بالجنيه"><button class="add-game-pack">إضافة</button></div><div class="game-pack-list"></div></div>
+   <div class="box game-pack-admin" data-game="ml"><h3>Mobile Legends</h3><div class="row"><input class="pack-qty" type="number" min="1" placeholder="عدد الماسات"><input class="pack-price" type="number" min="0.01" step="0.01" placeholder="السعر بالجنيه"><button class="add-game-pack">إضافة</button></div><div class="game-pack-list"></div></div>
+  </div>
+  <h3>طلبات شحن الرصيد</h3><div id="pt"></div><h3>طلبات شحن الألعاب</h3><div id="po"></div></div>
+<div class="box price-catalog"><h2>الباقات الحاليه واسعارها✨🚩</h2><h3><img class="game-icon" src="ff.jpg" alt=""> فري فاير</h3><table><thead><tr><th>جواهر</th><th>السعر (جنيه)</th></tr></thead><tbody><tr><td>100</td><td>75</td></tr><tr><td>210</td><td>130</td></tr><tr><td>520</td><td>310</td></tr><tr><td>1060</td><td>560</td></tr><tr><td>2200</td><td>1080</td></tr></tbody></table><h3><img class="game-icon" src="pubg.jpg" alt=""> ببجي العالمية (هذه الباقه متاحه لببجي الصينيه والكوريه ايضآ)</h3><table><thead><tr><th>شدات</th><th>السعر (جنيه)</th></tr></thead><tbody><tr><td>60</td><td>65</td></tr><tr><td>325</td><td>285</td></tr><tr><td>660</td><td>570</td></tr><tr><td>1800</td><td>1420</td></tr><tr><td>3850</td><td>2825</td></tr><tr><td>8100</td><td>5630</td></tr><tr><td>16200</td><td>11260</td></tr></tbody></table><h3><img class="game-icon" src="cod.jpg" alt=""> Call of Duty</h3><table><thead><tr><th>CP</th><th>السعر (جنيه)</th></tr></thead><tbody><tr><td>420</td><td>290</td></tr><tr><td>880</td><td>580</td></tr><tr><td>2400</td><td>1447</td></tr><tr><td>5000</td><td>2894</td></tr><tr><td>10800</td><td>5787</td></tr></tbody></table><h3><img class="game-icon" src="ml.jpg" alt=""> Mobile Legends</h3><table><thead><tr><th>ماسات</th><th>السعر (جنيه)</th></tr></thead><tbody><tr><td>155</td><td>138.40</td></tr><tr><td>311</td><td>276.80</td></tr><tr><td>949</td><td>829.91</td></tr><tr><td>1617</td><td>1383.51</td></tr><tr><td>3331</td><td>2766.52</td></tr><tr><td>6718</td><td>5533.04</td></tr></tbody></table><p>هذه اسعار مناصفه مثل ميدسباي وzstore.</p></div>
 </section>
 <section id="p5" hidden>
  <div class="box"><h2>مكان التراستيد</h2>
@@ -187,6 +172,14 @@ nav button{padding:8px 2px;font-size:11px;min-width:0;white-space:nowrap}
    <label><input type="checkbox" id="exact" style="width:auto"> موقع دقيق (بدونها يظهر مكان تقريبي)</label></div>
   <p id="locNote">المشاركة متوقفة حالياً.</p>
   <div id="map" hidden dir="ltr" style="width:100%;height:55vh;border-radius:10px;position:relative;z-index:0"></div></div>
+</section>
+<section id="p7" hidden>
+ <div class="box" id="oform" hidden><h2>إضافة عرض</h2>
+  <select id="ogame" style="width:100%;padding:8px"><option>فري فاير</option><option>ببجي العالمية</option><option>ببجي الكورية</option><option>ببجي الصينية</option><option>Call of Duty</option><option>Mobile Legends</option><option>PES Mobile</option></select>
+  <div class="row"><input id="otext" placeholder="اكتب العرض" maxlength="200"></div>
+  <div class="row"><input id="oqty" type="number" min="1" placeholder="العدد"><input id="oprice" type="number" min="1" placeholder="السعر بالجنيه"></div>
+  <div class="row"><button class="btn" id="oadd">نشر العرض</button></div></div>
+ <div id="offers"><div class="box">لا توجد عروض حالياً.</div></div>
 </section>
 <a class="wa" href="https://wa.me/201515483158" target="_blank" rel="noopener">واتساب</a>
 <p style="text-align:center;margin-bottom:70px"><button id="owner">دخول المالك</button></p>
@@ -196,15 +189,9 @@ nav button{padding:8px 2px;font-size:11px;min-width:0;white-space:nowrap}
 const $=id=>document.getElementById(id);
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
- ['p1','p2','p3','p4','p5','p6'].forEach(p=>$(p).hidden=p!==b.dataset.p);
+ ['p1','p2','p3','p4','p5','p6','p7'].forEach(p=>$(p).hidden=p!==b.dataset.p);
  document.querySelectorAll('video').forEach(v=>v.pause());
 });
-
-// الضغط على أي باقة يفتح واتساب برسالة جاهزة
-document.querySelectorAll('.price-catalog tbody tr').forEach(r=>{r.style.cursor='pointer';r.onclick=()=>{
- const d=r.closest('details'),[q,p]=[...r.cells].map(c=>c.textContent),unit=d.querySelector('th').textContent;
- window.open('https://wa.me/201515483158?text='+encodeURIComponent(`عايز أطلب ${d.querySelector('summary').textContent.trim()}: ${q} ${unit} بسعر ${p} جنيه`),'_blank');
-}});
 
 // ====== ضع هنا بيانات مشروعك من Firebase ======
 const config={apiKey:"AIzaSyAVKOLzm-gBLufWP2ThNudUQd_1gYM2Lfg",authDomain:"akira-store-886b9.firebaseapp.com",projectId:"akira-store-886b9",appId:"1:599084604974:web:28d6745a4c3922406f09bf"};
@@ -249,6 +236,7 @@ A.onAuthStateChanged(auth,u=>{
  videos();
  visitors();
  presence();
+ offers();
  place();
  wallet();
 });
@@ -258,7 +246,7 @@ function wallet(){
  const user=auth.currentUser,g=user.providerData.some(p=>p.providerId==='google.com');
  const ST={pending:'قيد المراجعة',done:'تم ✓',rejected:'مرفوض'};
  let packs=[],bal=0,list={topups:[],orders:[]};
- const text=(t,x)=>t==='topups'?`شحن رصيد ${x.amount} جنيه`:`${x.uc} شدة (${x.price} جنيه) — ID ${x.player}`;
+ const text=(t,x)=>{if(t==='topups')return `شحن رصيد ${x.amount} جنيه`;const game=packs.find(p=>p.id===x.pack)?.game||'pubg',unit={pubg:'شدة',freefire:'جوهرة',cod:'CP',ml:'ماسة'}[game]||'وحدة';return `${x.uc} ${unit} (${x.price} جنيه) — ID ${x.player}`};
  $('glogin').hidden=g||admin;$('me').hidden=!g||admin;$('boss').hidden=!admin;
  $('glogin').onclick=async()=>{
   const p=new A.GoogleAuthProvider();
@@ -269,17 +257,29 @@ function wallet(){
   }
   location.reload();
  };
+ const gameNames={pubg:'ببجي العالمية',freefire:'فري فاير',cod:'Call of Duty',ml:'Mobile Legends'};
+ const gameUnits={pubg:'شدة',freefire:'جوهرة',cod:'CP',ml:'ماسة'};
  F.onSnapshot(col('packs'),s=>{
-  packs=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.price-b.price);
-  $('pack').replaceChildren(...packs.map(p=>{const o=el('option',`${p.uc} شدة — ${p.price} جنيه`);o.value=p.id;return o}));
-  if(admin)$('packs').replaceChildren(...packs.map(p=>{const b=el('button',`حذف ${p.uc} شدة / ${p.price} ج`);
-   b.onclick=()=>F.deleteDoc(ref('packs',p.id)).catch(fail);return b}));
- },()=>{});
+  packs=s.docs.map(d=>({id:d.id,game:'pubg',...d.data()})).sort((a,b)=>a.price-b.price);
+  const groups=Object.keys(gameNames).map(game=>{
+   const og=el('optgroup',gameNames[game]);
+   packs.filter(p=>p.game===game).forEach(p=>{const o=el('option',`${p.uc} ${gameUnits[game]} — ${p.price} جنيه`);o.value=p.id;og.append(o)});
+   return og;
+  });
+  $('pack').replaceChildren(...groups);
+  if(admin)document.querySelectorAll('.game-pack-admin').forEach(panel=>{
+   const game=panel.dataset.game,items=packs.filter(p=>p.game===game),listBox=panel.querySelector('.game-pack-list');
+   listBox.replaceChildren(...items.map(p=>{const row=el('div',`${p.uc} ${gameUnits[game]} — ${p.price} جنيه `,'row'),del=el('button','حذف');
+    del.onclick=()=>confirm('حذف الباقة؟')&&F.deleteDoc(ref('packs',p.id)).catch(fail);row.append(del);return row}));
+  });
+ },e=>fail(e));
 
  if(admin){
-  $('addPack').onclick=()=>{const uc=+$('uc').value,price=+$('price').value;
-   if(!(uc>0&&price>0))return alert('اكتب العدد والسعر');
-   F.addDoc(col('packs'),{uc,price}).then(()=>$('uc').value=$('price').value='').catch(fail)};
+  document.querySelectorAll('.game-pack-admin .add-game-pack').forEach(btn=>btn.onclick=()=>{
+   const panel=btn.closest('.game-pack-admin'),game=panel.dataset.game,uc=+panel.querySelector('.pack-qty').value,price=+panel.querySelector('.pack-price').value;
+   if(!(uc>0&&price>0))return alert('اكتب العدد والسعر بشكل صحيح');
+   F.addDoc(col('packs'),{uc,price,game}).then(()=>{panel.querySelector('.pack-qty').value='';panel.querySelector('.pack-price').value=''}).catch(fail);
+  });
   const settle=(t,id,ok)=>F.runTransaction(db,async tx=>{
    const r=ref(t,id),x=(await tx.get(r)).data();
    if(x.status!=='pending')return;
@@ -451,10 +451,7 @@ function place(){
   const at=[d.lat,d.lng];
   if(!map){
    map=L.map('map').setView(at,16);
-   const esri=n=>L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/'+n+'/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:18,attribution:'Tiles © Esri'});
-   const sat=L.layerGroup([esri('World_Imagery'),esri('Reference/World_Boundaries_and_Places')]).addTo(map);
-   const street=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'});
-   L.control.layers({'قمر صناعي':sat,'شوارع':street}).addTo(map);
+   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
    dot=L.marker(at,{icon:L.icon({iconUrl:'me.jpg',iconSize:[48,48],iconAnchor:[24,24],className:'mepin'})}).addTo(map);
   }
   map.invalidateSize();dot.setLatLng(at);map.panTo(at);
@@ -470,6 +467,25 @@ function visitors(){
  $('visits').hidden=false;$('visits').textContent='عدد الزوار: ...';
  F.onSnapshot(col('visits'),s=>$('visits').textContent='عدد الزوار: '+s.size,
   ()=>$('visits').textContent='تعذر تحميل عدد الزوار.');
+}
+
+// العروض: المالك يضيف ويحذف، والكل يشوف
+$('oadd').onclick=()=>{
+ const game=$('ogame').value,text=$('otext').value.trim(),qty=+$('oqty').value,price=+$('oprice').value;
+ if(!text||!(qty>0)||!(price>0))return alert('اكتب العرض والعدد والسعر');
+ F.addDoc(col('offers'),{game,text,qty,price,t:Date.now()})
+  .then(()=>$('otext').value=$('oqty').value=$('oprice').value='').catch(fail);
+};
+function offers(){
+ $('oform').hidden=!admin;
+ F.onSnapshot(F.query(col('offers'),F.orderBy('t','desc')),s=>{
+  $('offers').replaceChildren(...s.docs.map(d=>{const x=d.data(),box=el('article','','box');
+   box.append(el('h2',x.game),el('p',x.text),el('p','العدد: '+x.qty),el('b','السعر: '+x.price+' جنيه'));
+   if(admin){const del=el('button','حذف العرض');del.style.display='block';del.style.margin='8px auto 0';
+    del.onclick=()=>confirm('حذف العرض؟')&&F.deleteDoc(d.ref).catch(fail);box.append(del)}
+   return box}));
+  if(s.empty)$('offers').append(el('div','لا توجد عروض حالياً.','box'));
+ },()=>{$('offers').replaceChildren(el('div','تعذر تحميل العروض.','box'))});
 }
 
 // التقييم
